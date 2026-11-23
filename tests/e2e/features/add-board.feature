@@ -14,7 +14,7 @@ Feature: Add Board from side menu
     When the user tries to submit the form with name ""
     Then the name input field should be highlighted
 
-  Scenario: submit valid form with template
+  Scenario Outline: submit valid form with template
     When the user submits the form with name "Invite team members", project "Getting started" and template "<template>"
     Then a board with name "Invite team members" should be created with template "<template>" in project "Getting started"
     And the created board should contain the lists "<lists>"
@@ -28,7 +28,7 @@ Feature: Add Board from side menu
       | Simple | Open,Todo,In Progress,Done |
       | Software Development | Open,Todo,In Progress,Code Review,Testing,Done |
 
-  Scenario: import board
+  Scenario Outline: import board
     When the user selects to import a board from "<provider>"
     Then a file upload dialog should be displayed that allows files with extension "<file_extension>"
 
