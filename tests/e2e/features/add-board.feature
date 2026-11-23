@@ -3,7 +3,7 @@ Feature: Add Board from side menu
   I want to be able to create new boards in an existing project
   So that I can organize the tasks of a project on multiple boards
 
-  # Besides from the side menu, it is also possible to create a board from the projects page (if there are no boards yet for this project).
+  # Besides from the side menu, it is also possible to create a board from the projects page.
   # This is a separate feature and not handled in this feature file.
 
   Background:
@@ -11,8 +11,8 @@ Feature: Add Board from side menu
     And the user opened the form to add a board from the side menu
 
   Scenario: submit form with missing name
-    When the user submits the form with name ""
-    Then the missing fields should be highlighted
+    When the user tries to submit the form with name ""
+    Then the name input field should be highlighted
 
   Scenario: submit valid form with template
     When the user submits the form with name "Invite team members", project "Getting started" and template "<template>"
@@ -26,10 +26,10 @@ Feature: Add Board from side menu
       | Marketing Campaign | Open,Planned,Creating,Review,Scheduled,Published |
       | Personal | Open,Planned,Today,This Week,Done |
       | Simple | Open,Todo,In Progress,Done |
-      | Software Development | Open,Todo,In Progress, Code Review,Testing,Done |
+      | Software Development | Open,Todo,In Progress,Code Review,Testing,Done |
 
   Scenario: import board
-    When the user selects to import a board from <provider>
+    When the user selects to import a board from "<provider>"
     Then a file upload dialog should be displayed that allows files with extension "<file_extension>"
 
     Examples:
