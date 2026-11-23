@@ -22,6 +22,7 @@ Feature: Add Board from side menu
 
     Examples:
       | template | lists |
+      | Empty | Done |
       | Kanban | Open,Todo,In Progress,To Test,Done |
       | Marketing Campaign | Open,Planned,Creating,Review,Scheduled,Published |
       | Personal | Open,Planned,Today,This Week,Done |
